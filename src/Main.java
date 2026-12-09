@@ -109,6 +109,9 @@ public class Main {
                 "Everest",
                 "27"
         };
+        // PARA QUE NO SE REPITAN LAS PREGUNTAS
+        boolean[] usadasYoda = new boolean[preguntasYoda.length];
+        boolean[] usadasDM = new boolean[preguntasDM.length];
         int filaAl = -1;
         int colAl = -1;
 
@@ -231,12 +234,17 @@ public class Main {
                         System.out.println("VUELVES A TIRAR");
                         cambiarTurno = false;
                         break;
+                    default:
+                        System.out.println("MOVIMIENTO NO VÁLIDO!!!!!");
+                        System.out.println("VUELVES A TIRAR");
+                        cambiarTurno = false;
+                        break;
                 }
                 // Y SI YODA SE SALE DEL TABLERO ??????????????????
                 if (filaOficialYoda < 0 ||
-                        filaOficialYoda > 9 ||
+                        filaOficialYoda >= MAX_FIL_YODA ||
                         columnaOficialYoda < 0 ||
-                        columnaOficialYoda > 9) {
+                        columnaOficialYoda >= MAX_COL_YODA) {
                     System.out.println("EHHHHHHHH!!!!!!!!!!!!");
                     System.out.println("LÍMITE DE TABLERO!!!!!!");
                     System.out.println("VUELVES A TIRAR");
@@ -254,7 +262,11 @@ public class Main {
                         tableroYoda[filaOficialYoda][columnaOficialYoda] = YODA;
                         tableroYoda[filaAnteriorYoda][colAnteriorYoda] = LIBRE;
                         System.out.println("¡HAS ENCONTRADO UNA PÓCIMA! Acierta la pregunta para ganar una vida:");
-                        int numPregunta = aleat.nextInt(preguntasYoda.length);
+                        int numPregunta;
+                        do {
+                            numPregunta = aleat.nextInt(preguntasYoda.length);
+                        } while (usadasYoda[numPregunta]);
+                        usadasYoda[numPregunta] = true;
                         System.out.println(preguntasYoda[numPregunta]);
                         String respuestaUsuario = lector.next();
                         if (respuestaUsuario.equalsIgnoreCase(respuestasYoda[numPregunta])) {
@@ -266,6 +278,7 @@ public class Main {
                     } else if (tableroYoda[filaOficialYoda][columnaOficialYoda] == VADER) {
                         tableroYoda[filaOficialYoda][columnaOficialYoda] = YODA;
                         tableroYoda[filaAnteriorYoda][colAnteriorYoda] = LIBRE;
+                        System.out.println("TE HA ATACADO DARTH VADER!!!!! Pierdes una vida");
                         vidasYoda--;
                     } else if (tableroYoda[filaOficialYoda][columnaOficialYoda] == LIBRE) {
                         tableroYoda[filaOficialYoda][columnaOficialYoda] = YODA;
@@ -313,12 +326,17 @@ public class Main {
                         System.out.println("VUELVES A TIRAR");
                         cambiarTurno = false;
                         break;
+                    default:
+                        System.out.println("MOVIMIENTO NO VÁLIDO!!!!!");
+                        System.out.println("VUELVES A TIRAR");
+                        cambiarTurno = false;
+                        break;
                 }
                 // Y SI DM SE SALE DEL TABLERO ??????????????????
                 if (filaOficialDM < 0 ||
-                        filaOficialDM > 9 ||
+                        filaOficialDM >= MAX_FIL_DM ||
                         columnaOficialDM < 0 ||
-                        columnaOficialDM > 9) {
+                        columnaOficialDM >= MAX_COL_DM) {
                     System.out.println("EHHHHHHHH!!!!!!!!!!!!");
                     System.out.println("LÍMITE DE TABLERO!!!!!!");
                     System.out.println("VUELVES A TIRAR");
@@ -336,7 +354,11 @@ public class Main {
                         tableroDM[filaOficialDM][columnaOficialDM] = DM;
                         tableroDM[filaAnteriorDM][colAnteriorDM] = LIBRE;
                         System.out.println("¡HAS ENCONTRADO UNA PÓCIMA! Acierta la pregunta para ganar una vida:");
-                        int numPregunta = aleat.nextInt(preguntasDM.length);
+                        int numPregunta;
+                        do {
+                            numPregunta = aleat.nextInt(preguntasDM.length);
+                        } while (usadasDM[numPregunta]);
+                        usadasDM[numPregunta] = true;
                         System.out.println(preguntasDM[numPregunta]);
                         String respuestaUsuario = lector.next();
                         if (respuestaUsuario.equalsIgnoreCase(respuestasDM[numPregunta])) {
@@ -348,6 +370,7 @@ public class Main {
                     } else if (tableroDM[filaOficialDM][columnaOficialDM] == VADER) {
                         tableroDM[filaOficialDM][columnaOficialDM] = DM;
                         tableroDM[filaAnteriorDM][colAnteriorDM] = LIBRE;
+                        System.out.println("TE HA ATACADO DARTH VADER!!!!! Pierdes una vida");
                         vidasDM--;
                     } else if (tableroDM[filaOficialDM][columnaOficialDM] == LIBRE) {
                         tableroDM[filaOficialDM][columnaOficialDM] = DM;
@@ -362,8 +385,14 @@ public class Main {
             }
         } while (vidasYoda > 0 && vidasDM > 0);
 
-        // FIN DEL JUEGO: SE MUESTRAN LOS DOS TABLEROS
+        // FIN DEL JUEGO: QUIEN GANA Y SE MUESTRAN LOS DOS TABLEROS
         System.out.println("FIN DEL JUEGO");
+        if (vidasYoda == 0) {
+            System.out.println("GANA DM!! Yoda se ha quedado sin vidas");
+        } else {
+            System.out.println("GANA YODA!! DM se ha quedado sin vidas");
+        }
+        System.out.println("Vidas de Yoda: " + vidasYoda + " | Vidas de DM: " + vidasDM);
         System.out.println("TABLERO YODA");
         for (int fila = 0; fila < MAX_FIL_YODA; fila++) {
             for (int columna = 0; columna < MAX_COL_YODA; columna++) {
