@@ -409,6 +409,11 @@ public class Main {
         }
     }
 }
+
+
+
+
+/*
 // =====================================================================
 // FUNCIONALIDADES NUEVAS - adaptadas a tu tablero de YODA y DM
 // Todo usa tus mismos nombres: tableroYoda, filaOficialYoda,
@@ -432,7 +437,7 @@ char SUPERSALTO = 'U';
 void main() {
 }
 
-/*
+
 // 1. Al llegar al final del tablero, aparecer en el otro lado del tablero en vez de aparecer LIMITE DEL TABLERO
 // (sustituye a tu if de "LÍMITE DE TABLERO", justo después del switch)
 filaOficialYoda = (filaOficialYoda + MAX_FIL_YODA) % MAX_FIL_YODA;
